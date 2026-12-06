@@ -23,3 +23,6 @@ Skills by other authors remain in their original repositories. The catalog shows
 
 The [YAML Wiki Framework guide](frameworks/yaml-wiki-framework.md) is not an installable skill. It summarizes a public memory approach and labels its research references as conceptual inspiration.
 
+## Hooks
+
+- First-party redacted hooks (`hooks/`): sanitized from local Gemini CLI, Aside, and Trust Pyramid verification scripts; private paths, user names, and project IDs replaced with `$HOME`, `Path.home()`, `the user`, and `<TODOIST_SCHOOL_PROJECT_ID>`.
