@@ -139,3 +139,24 @@ Portable, agent-agnostic lifecycle hooks and deterministic verification scripts 
 | [`hooks/trust-pyramid-verify.sh`](hooks/trust-pyramid-verify.sh) | Deterministic pre-completion gate that runs em-dash scans alongside project typechecks, linters, and test suites (`tsc`, `lint`, `ruff`/`pytest`, `swift test`) before work is reported done. | `jeremy-eval-loop`, `unlazy`, `tdd` |
 | [`hooks/aside/aside-hook.py`](hooks/aside/aside-hook.py) | Provides preflight, postflight transcript auditing, Todoist Due-line validation, writing originality/anti-cliché checks, and background failure alerting across Aside projects and routines. | `aside-browser`, `jeremys-writing-style`, `sepia` |
 
+## Keeping This Repo Up to Date
+
+GitHub repositories do not auto-update after a `git clone` or ZIP download. Your local copy stays at the downloaded commit until you pull updates.
+
+### Manual Update
+
+```bash
+git pull origin main
+```
+
+If you installed this via a skill/plugin CLI (such as `npx skills`, `agy plugin`, or `claude plugin`), run that tool's update command (for example, `npx skills update`).
+
+### Automatic Updates (Optional)
+
+To keep a local clone automatically synced every day (for example at 9:00 AM), add a cron job:
+
+```bash
+(crontab -l 2>/dev/null; echo "0 9 * * * cd /path/to/jeremys-agent-skills-and-hooks && git pull --ff-only origin main >/dev/null 2>&1") | crontab -
+```
+
+> **Note for AI Agents:** If the user asks you to install this repository as a skill/tool or keep it current, clone it with `git clone` (not a ZIP download), inform them that GitHub repos do not auto-update on their own, and offer to run `git pull` or configure the daily `git pull --ff-only` cron job above.
