@@ -124,22 +124,18 @@ Skills tailored specifically for Gemini / Antigravity workflows and model routin
 
 - [Gemini Free Trial Model Router](https://github.com/engbyume/gemini-free-trial-model-router) (by Jeremy): Model router for users on the free trial of the $20 Gemini plan without access to higher-tier paid models, routing across Hydrogen Low (easy/medium), Hydrogen Medium (routine/regular hard), and Hydrogen High (extra-hard/complex+).
 
-## Created by Jeremy
+## 4. Hooks
 
-Six skills in this catalog are original work by Jeremy, shaped by workflows he developed and refined. Each has its own public source repository and is marked beside its name above.
+Portable, agent-agnostic lifecycle hooks and deterministic verification scripts live in [`hooks/`](hooks/). Private home paths, user names, and project IDs are replaced with `$HOME`, `Path.home()`, `the user`, and `<TODOIST_SCHOOL_PROJECT_ID>`.
 
-## Hooks
-
-Redacted, portable lifecycle hooks and verification scripts live in [`hooks/`](hooks/). Private home paths, user names, and project IDs are replaced with `$HOME`, `Path.home()`, `the user`, and `<TODOIST_SCHOOL_PROJECT_ID>`.
-
-| Hook | Trigger / Runtime | Purpose | Connected Skills |
-|---|---|---|---|
-| [`hooks/skill-enforcer/before_agent.py`](hooks/skill-enforcer/before_agent.py) | Gemini CLI `BeforeAgent` | Enforces canonical skill routing before substantive work | `autonomous-skill-routing`, `jeremys-design-rule-book`, `securitymaxxing`, `designmaxxing` |
-| [`hooks/script-first/before_agent.py`](hooks/script-first/before_agent.py) | Gemini CLI `BeforeAgent` | Routes multi-step parsing/edits/audits to zero-token Python/shell scripts (`>=90%` effectiveness, `>=70%` speed) | `programmatic-tool-calling`, `jeremy-batch` |
-| [`hooks/intent-vs-suggestion/before_agent.py`](hooks/intent-vs-suggestion/before_agent.py) | Gemini CLI `BeforeAgent` | Separates hard instructions from rough suggestions/examples | `principle-attack-the-premise`, `autonomous-skill-routing` |
-| [`hooks/message-counter/before_agent.py`](hooks/message-counter/before_agent.py) | Gemini CLI `BeforeAgent` | Tracks 30-message context-window budget and handoffs | `gemini-usage-limits`, `usage-limit-resume` |
-| [`hooks/reply-standard/`](hooks/reply-standard/) | Gemini CLI `UserPromptSubmit` / `Stop` | Enforces concise, direct, em-dash-free responses | `i-have-adhd`, `anti-ai-slop-writing` |
-| [`hooks/lean-ctx/`](hooks/lean-ctx/) | Gemini CLI `BeforeTool` | Rewrites/redirects native reads/searches to Lean CTX | `lean-ctx` |
-| [`hooks/trust-pyramid-verify.sh`](hooks/trust-pyramid-verify.sh) | Pre-completion shell check | Deterministic Base verification (`tsc`, `lint`, `ruff`/`pytest`, `swift test`, no em-dash) | `jeremy-eval-loop`, `unlazy`, `tdd` |
-| [`hooks/aside/aside-hook.py`](hooks/aside/aside-hook.py) | Aside CLI + `launchd` watchdog | Preflight/postflight/originality/watchdog checks for Aside routines and projects | `aside-browser`, `jeremys-writing-style`, `sepia` |
+| Hook | Purpose | Connected Skills |
+|---|---|---|
+| [`hooks/skill-enforcer/before_agent.py`](hooks/skill-enforcer/before_agent.py) | Checks the active prompt against the canonical skill-routing policy before substantive work starts so required domain and safety skills are loaded on time instead of skipped. | `autonomous-skill-routing`, `jeremys-design-rule-book`, `securitymaxxing`, `designmaxxing` |
+| [`hooks/script-first/before_agent.py`](hooks/script-first/before_agent.py) | Prompts the agent before and during execution to offload multi-step file, DB, JSON, DOCX, ZIP, or log work to a Python or shell script when it keeps `>=90%` effectiveness and `>=70%` speed, then iterate until verified. | `programmatic-tool-calling`, `jeremy-batch` |
+| [`hooks/intent-vs-suggestion/before_agent.py`](hooks/intent-vs-suggestion/before_agent.py) | Separates hard instructions (execute and harden) from rough suggestions or examples (identify the underlying goal, check real constraints/ToS, and build the best engineering solution). | `principle-attack-the-premise`, `autonomous-skill-routing` |
+| [`hooks/message-counter/before_agent.py`](hooks/message-counter/before_agent.py) | Tracks a 30-message context-window budget scaled to token load and triggers a lossless handoff summary at `Message 30 of 30` so long tasks transfer cleanly to a fresh chat. | `gemini-usage-limits`, `usage-limit-resume` |
+| [`hooks/reply-standard/`](hooks/reply-standard/) | Scores and enforces concise, direct, action-first replies without filler openings, fluff closings, or em dashes (`stop.py` + `user_prompt_submit.py`). | `i-have-adhd`, `anti-ai-slop-writing` |
+| [`hooks/lean-ctx/`](hooks/lean-ctx/) | Rewrites and redirects native file reads, searches, and shell reads through Lean CTX to cut redundant context bloat while keeping source accuracy intact. | `lean-ctx` |
+| [`hooks/trust-pyramid-verify.sh`](hooks/trust-pyramid-verify.sh) | Deterministic pre-completion gate that runs em-dash scans alongside project typechecks, linters, and test suites (`tsc`, `lint`, `ruff`/`pytest`, `swift test`) before work is reported done. | `jeremy-eval-loop`, `unlazy`, `tdd` |
+| [`hooks/aside/aside-hook.py`](hooks/aside/aside-hook.py) | Provides preflight, postflight transcript auditing, Todoist Due-line validation, writing originality/anti-cliché checks, and background failure alerting across Aside projects and routines. | `aside-browser`, `jeremys-writing-style`, `sepia` |
 
