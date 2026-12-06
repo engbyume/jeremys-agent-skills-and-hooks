@@ -176,6 +176,21 @@ Ordered by common project workflow.
 
 The [201-entry catalog](skills.json) records short descriptions, simplified categories, activation labels, and source metadata. Each record has a category folder and `CATALOG.md` card; the 11 installable packages also include `SKILL.md`. Upstream skill bodies stay with their authors. See [SOURCES.md](SOURCES.md) for provenance.
 
+## Hooks
+
+Redacted, portable lifecycle hooks and verification scripts live in [`hooks/`](hooks/). Private home paths, user names, and project IDs are replaced with `$HOME`, `Path.home()`, `the user`, and `<TODOIST_SCHOOL_PROJECT_ID>`.
+
+| Hook | Trigger / Runtime | Purpose | Connected Skills |
+|---|---|---|---|
+| [`hooks/skill-enforcer/before_agent.py`](hooks/skill-enforcer/before_agent.py) | Gemini CLI `BeforeAgent` | Enforces canonical skill routing before substantive work | `autonomous-skill-routing`, `jeremys-design-rule-book`, `securitymaxxing`, `designmaxxing` |
+| [`hooks/script-first/before_agent.py`](hooks/script-first/before_agent.py) | Gemini CLI `BeforeAgent` | Routes multi-step parsing/edits/audits to zero-token Python/shell scripts (`>=90%` effectiveness, `>=70%` speed) | `programmatic-tool-calling`, `jeremy-batch` |
+| [`hooks/intent-vs-suggestion/before_agent.py`](hooks/intent-vs-suggestion/before_agent.py) | Gemini CLI `BeforeAgent` | Separates hard instructions from rough suggestions/examples | `principle-attack-the-premise`, `autonomous-skill-routing` |
+| [`hooks/message-counter/before_agent.py`](hooks/message-counter/before_agent.py) | Gemini CLI `BeforeAgent` | Tracks 30-message context-window budget and handoffs | `gemini-usage-limits`, `usage-limit-resume` |
+| [`hooks/reply-standard/`](hooks/reply-standard/) | Gemini CLI `UserPromptSubmit` / `Stop` | Enforces concise, direct, em-dash-free responses | `i-have-adhd`, `anti-ai-slop-writing` |
+| [`hooks/lean-ctx/`](hooks/lean-ctx/) | Gemini CLI `BeforeTool` | Rewrites/redirects native reads/searches to Lean CTX | `lean-ctx` |
+| [`hooks/trust-pyramid-verify.sh`](hooks/trust-pyramid-verify.sh) | Pre-completion shell check | Deterministic Base verification (`tsc`, `lint`, `ruff`/`pytest`, `swift test`, no em-dash) | `jeremy-eval-loop`, `unlazy`, `tdd` |
+| [`hooks/aside/aside-hook.py`](hooks/aside/aside-hook.py) | Aside CLI + `launchd` watchdog | Preflight/postflight/originality/watchdog checks for Aside routines and projects | `aside-browser`, `jeremys-writing-style`, `sepia` |
+
 ## Public-safety rules
 
 - Upstream skill instructions stay in their original repositories.
