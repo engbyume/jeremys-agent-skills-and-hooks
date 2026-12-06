@@ -1,6 +1,6 @@
-# Universal Agent Skills
+# Jeremy's Agent Skills and Hooks
 
-Portable, public-safe skill packages for agents that design, build, secure, and maintain software.
+A personal catalog of AI-agent skills and deterministic lifecycle hooks, with a small set of explicitly approved first-party skill and hook packages.
 
 **11 installable packages** · **201 catalog records** · **10 categories**
 
@@ -43,14 +43,35 @@ Each record has an `activation` label in `skills.json` and its `CATALOG.md` card
 | **Mandatory when the prompt matches** | Load when the task trigger in the skill description matches. | 153 |
 | **Optional when the prompt matches** | Use when requested or when agent judgment says it materially helps. | 42 |
 
-<details><summary>Always mandatory (6)</summary>
+- [`skills.json`](skills.json): machine-readable catalog
+- [`SOURCES.md`](SOURCES.md): source repositories and provenance notes
+- [`skills/`](skills/): explicitly approved, redacted first-party skill packages
+- [`hooks/`](hooks/): redacted deterministic lifecycle hooks and verification scripts
+- [`frameworks/yaml-wiki-framework.md`](frameworks/yaml-wiki-framework.md): user and agent guide with a copyable prompt
+- [`frameworks/yaml-wiki-framework.yaml`](frameworks/yaml-wiki-framework.yaml): machine-readable framework contract
+- [`frameworks/skill-autonomy-compatibility.md`](frameworks/skill-autonomy-compatibility.md): routine autonomy, genuine action boundaries, and hook-free skill checks
 
 `autonomous-skill-routing`, `codex-recursive-self-improvement`, `gbrain-memory`, `i-have-adhd`
 `programmatic-tool-calling`, `task-observer`
 
 </details>
 
-<details><summary>Mandatory when the prompt matches (153)</summary>
+## Hooks
+
+Redacted, portable lifecycle hooks and verification scripts live in [`hooks/`](hooks/). Private home paths, user names, and project IDs are replaced with `$HOME` / `Path.home()` / `<TODOIST_SCHOOL_PROJECT_ID>`.
+
+| Hook | Trigger / Runtime | Purpose | Connected Skills |
+|---|---|---|---|
+| [`hooks/skill-enforcer/before_agent.py`](hooks/skill-enforcer/before_agent.py) | Gemini CLI `BeforeAgent` | Enforces canonical skill routing before substantive work | `autonomous-skill-routing`, `jeremys-design-rule-book`, `securitymaxxing`, `designmaxxing` |
+| [`hooks/script-first/before_agent.py`](hooks/script-first/before_agent.py) | Gemini CLI `BeforeAgent` | Routes multi-step parsing/edits/audits to zero-token Python/shell scripts (`>=90%` effectiveness, `>=70%` speed) | `programmatic-tool-calling`, `jeremy-batch` |
+| [`hooks/intent-vs-suggestion/before_agent.py`](hooks/intent-vs-suggestion/before_agent.py) | Gemini CLI `BeforeAgent` | Separates hard instructions from rough suggestions/examples | `principle-attack-the-premise`, `autonomous-skill-routing` |
+| [`hooks/message-counter/before_agent.py`](hooks/message-counter/before_agent.py) | Gemini CLI `BeforeAgent` | Tracks 30-message context-window budget and handoffs | `gemini-usage-limits`, `usage-limit-resume` |
+| [`hooks/reply-standard/`](hooks/reply-standard/) | Gemini CLI `UserPromptSubmit` / `Stop` | Enforces concise, direct, em-dash-free responses | `i-have-adhd`, `anti-ai-slop-writing` |
+| [`hooks/lean-ctx/`](hooks/lean-ctx/) | Gemini CLI `BeforeTool` | Rewrites/redirects native reads/searches to Lean CTX | `lean-ctx` |
+| [`hooks/trust-pyramid-verify.sh`](hooks/trust-pyramid-verify.sh) | Pre-completion shell check | Deterministic Base verification (`tsc`, `lint`, `ruff`/`pytest`, `swift test`, no em-dash) | `jeremy-eval-loop`, `unlazy`, `tdd` |
+| [`hooks/aside/aside-hook.py`](hooks/aside/aside-hook.py) | Aside CLI + `launchd` watchdog | Preflight/postflight/originality/watchdog checks for Aside routines and projects | `aside-browser`, `jeremys-writing-style`, `sepia` |
+
+## Updating the catalog
 
 `agent-desktop`, `agent-desktop-macos`, `agent-managed-cicd`, `background-skill-fixer`, `brainstorming`
 `build-ios-apps-ios-app-intents`, `build-ios-apps-ios-debugger-agent`
